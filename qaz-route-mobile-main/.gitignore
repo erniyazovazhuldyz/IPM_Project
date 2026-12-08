@@ -46,3 +46,6 @@ app.*.map.json
 
 # Local Supabase keys (copy supabase.env.example.json -> supabase.env.json)
 supabase.env.json
+
+# Firebase Hosting cache
+.firebase/

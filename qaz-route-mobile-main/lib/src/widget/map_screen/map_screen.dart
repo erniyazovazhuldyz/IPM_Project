@@ -231,8 +231,14 @@ class _MapScreenState extends State<MapScreen> {
                                 height: 44,
                                 alignment: Alignment.topCenter,
                                 child: GestureDetector(
-                                  onTap: () =>
-                                      _mapScreenController.selectRoute(route),
+                                  onTap: () {
+                                    _mapScreenController.selectRoute(route);
+                                    // Zoom in so the trail line is visible:
+                                    // at the city zoom it hides under the pin.
+                                    final selected =
+                                        _mapScreenController.selectedRoute;
+                                    if (selected != null) _fitRoute(selected);
+                                  },
                                   child: Tooltip(
                                     message: route.title,
                                     child: const Icon(

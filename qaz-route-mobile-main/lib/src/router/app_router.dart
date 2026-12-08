@@ -90,5 +90,3 @@ class AppRouter extends RootStackRouter {
         ),
       ];
 }
-
-class HomeTab {}

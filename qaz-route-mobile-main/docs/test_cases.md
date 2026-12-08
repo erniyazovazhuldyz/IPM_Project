@@ -19,7 +19,7 @@ Manual runs: on a real phone and in Chrome (`flutter run -d chrome --dart-define
 | 1 | Launch the QazRoute application. | The application opens successfully. |
 | 2 | Open the Home screen. | The Home screen is displayed. |
 | 3 | Locate the "Popular locations" section. | The "Popular locations" section is visible. |
-| 4 | Check the BAL trail card. | The verified BAL trail is displayed with the correct photo, name, and city. |
+| 4 | Check the Karakungei trail card. | The verified Karakungei trail is displayed with the correct photo, name, and city. |
 
 ## TC-02: Hide Unverified Trail
 **Priority:** 2 (Functional) · **Requirement:** US-01 · **Module:** Home Screen
@@ -28,7 +28,7 @@ Manual runs: on a real phone and in Chrome (`flutter run -d chrome --dart-define
 |---|-----------|-----------------|
 | 1 | Launch the QazRoute application. | The application opens successfully. |
 | 2 | Open the Home screen. | The Home screen is displayed. |
-| 3 | Locate the "Popular locations" section. | The "Popular locations" section is visible, and the verified BAL trail is displayed. |
+| 3 | Locate the "Popular locations" section. | The "Popular locations" section is visible, and the verified Karakungei trail is displayed. |
 | 4 | Check whether the unverified test trail appears in the list. | The unverified test trail is not displayed in the list. |
 
 Test data: row `TEST - Medeu to Shymbulak` in `routes` has `is_verified = false`.
@@ -42,20 +42,20 @@ Test data: row `TEST - Medeu to Shymbulak` in `routes` has `is_verified = false`
 | 2 | Launch the QazRoute application. | The application opens successfully. |
 | 3 | Open the Home screen. | The "No internet connection" message and "Try again" button are displayed instead of empty trail cards. |
 | 4 | Enable Wi-Fi or mobile data. | The internet connection is restored. |
-| 5 | Tap the "Try again" button. | The verified BAL trail is loaded and displayed on the Home screen. |
+| 5 | Tap the "Try again" button. | The verified Karakungei trail is loaded and displayed on the Home screen. |
 
 Note: in Chrome you can simulate step 1 via DevTools → Network → "Offline".
 
 ---
 
 ## Test data status
-| Trail | Photo in app | Coordinates | is_verified |
-|-------|--------------|-------------|-------------|
-| Karakungei | `assets/trails/karakungei_1.jpg`, `_2.jpg` | 34 points (BA, 2026-10-20) | true |
-| BAL (Big Almaty Lake) | `assets/images/trail_bal.png` | **TODO** | not inserted yet |
-| Serkebay | `assets/images/trail_serkebay.png` | **TODO** | not inserted yet |
-| TEST - Medeu to Shymbulak | placeholder | approximate | false (for TC-02) |
+| Trail | Slug (QR) | Photo in app | Route points | Difficulty | is_verified | Verified |
+|-------|-----------|--------------|--------------|------------|-------------|----------|
+| Karakungei | `karakungei` | `assets/trails/karakungei_1.jpg`, `_2.jpg` | 34 | easy | true | 2026-10-20, Raimbek Ayaulym (BA) |
+| Furmanov Peak | `furmanov-peak` | `assets/trails/furmanov_1.jpg` | 81 | hard | true | 2026-11-15, Sagdatova Alua (QA) |
+| Ayusai Waterfalls | `ayusai` | `assets/trails/ayusai_1.jpg` | 69 | moderate | true | 2026-11-15, Sagdatova Alua (QA) |
+| TEST - Medeu to Shymbulak | none | placeholder | 4 (approximate) | none | false (for TC-02) | not verified |
 
-TC-01 and TC-03 on the real backend need the BAL row in Supabase
-(template at the end of `supabase/sprint2_migration.sql`).
-Until then, run them against Karakungei.
+All three verified trails are in the Supabase table `routes`
+(`supabase/sprint2_migration.sql`, `supabase/data/furmanov-peak_supabase_insert.sql`,
+`supabase/data/ayusai_supabase_insert.sql`). TC-01 and TC-03 use Karakungei.

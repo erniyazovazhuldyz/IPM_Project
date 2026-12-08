@@ -1,3 +1,7 @@
+-- DEPRECATED: do not run.
+-- This file writes to the old "trail" table, which the app does not use.
+-- The current Karakungei data (table "routes") is in supabase/sprint2_migration.sql.
+--
 -- QazRoute · Sprint 1 · trail data: Karakungei
 -- Prepared by BA (Ayaulym). Adapt column names to the real Trail table in Supabase.
 insert into trail (id, name, city, start_lat, start_lng, end_lat, end_lng,

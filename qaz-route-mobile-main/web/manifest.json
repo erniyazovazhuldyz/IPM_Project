@@ -1,11 +1,11 @@
 {
-    "name": "qaz_route_mobile",
-    "short_name": "qaz_route_mobile",
+    "name": "QazRoute",
+    "short_name": "QazRoute",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Hiking navigation app for Almaty trails.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
